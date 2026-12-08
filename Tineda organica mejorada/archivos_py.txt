@@ -1,5 +1,0 @@
-C:\Users\boliv\OneDrive\Desktop\Tineda organica mejorada\auth_service.py
-C:\Users\boliv\OneDrive\Desktop\Tineda organica mejorada\backend_clientes.py
-C:\Users\boliv\OneDrive\Desktop\Tineda organica mejorada\backend_ordenes_pagos.py
-C:\Users\boliv\OneDrive\Desktop\Tineda organica mejorada\backend_productos.py
-C:\Users\boliv\OneDrive\Desktop\Tineda organica mejorada\gateway.py
