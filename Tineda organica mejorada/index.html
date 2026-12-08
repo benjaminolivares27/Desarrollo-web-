@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Orgánica - Productos Saludables</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- Barra Superior (según boceto: Logo | Buscar Productos | Carrito) -->
+    <header class="sticky-top shadow-sm bg-white border-bottom py-3">
+        <div class="container">
+            <div class="row g-2 align-items-center">
+                <!-- Logo -->
+                <div class="col-4 col-md-2">
+                    <a href="#" id="btnResetFiltro" class="logo-box d-flex align-items-center justify-content-center text-decoration-none fw-bold">
+                        <i class="fa fa-leaf me-2"></i> Orgánica
+                    </a>
+                </div>
+
+                <!-- Buscar Productos -->
+                <div class="col-8 col-md-7">
+                    <div class="input-group search-pill">
+                        <span class="input-group-text bg-transparent border-0"><i class="fa fa-search"></i></span>
+                        <input id="txtBuscar" type="text" class="form-control border-0 bg-transparent shadow-none" placeholder="Buscar Productos (ej. palta, pera, lechuga)...">
+                    </div>
+                </div>
+
+                <!-- Carrito (0) y Sesión -->
+                <div class="col-12 col-md-3 d-flex justify-content-end gap-2">
+                    <button class="btn btn-outline-success btn-sm rounded-pill px-3" type="button" data-bs-toggle="modal" data-bs-target="#modalLogin">
+                        <i class="fa fa-user"></i> <span id="lblUsuarioNav">Ingresar</span>
+                    </button>
+                    <button class="btn btn-carrito rounded-pill px-3 fw-semibold" type="button" data-bs-toggle="offcanvas" data-bs-target="#carritoDrawer">
+                        <i class="fa fa-shopping-cart me-1"></i> Carrito (<span id="contadorCarrito">0</span>)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-4">
+
+        <!-- Bloques Principales de Categorías: FRUTAS (Pera ilustrada) y VERDURAS (Lechuga ilustrada) -->
+        <section class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div id="cardFrutas" class="categoria-box categoria-frutas d-flex flex-column justify-content-center align-items-center text-center p-4" role="button">
+                    <div class="categoria-ilustracion mb-2">
+                        <svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true">
+                            <path d="M62 24 C63 14, 70 10, 76 11" stroke="#6d4323" stroke-width="5" stroke-linecap="round" fill="none"/>
+                            <path d="M66 17 C78 6, 95 9, 98 19 C86 24, 74 23, 66 17 Z" fill="#2e8b3c"/>
+                            <path d="M60 24 C46 24, 41 37, 42 48 C42 57, 27 66, 27 86 C27 103, 42 111, 60 111 C78 111, 93 103, 93 86 C93 66, 78 57, 78 48 C79 37, 74 24, 60 24 Z" fill="#9bc528"/>
+                            <path d="M64 26 C72 28, 75 38, 74 49 C75 59, 88 67, 88 85 C88 99, 77 107, 62 109 C74 104, 80 95, 80 84 C80 67, 68 59, 68 48 C68 38, 66 30, 64 26 Z" fill="#7fa81b"/>
+                            <ellipse cx="50" cy="76" rx="7" ry="15" transform="rotate(-14 50 76)" fill="#bddf4b" opacity="0.75"/>
+                            <circle cx="46" cy="60" r="1.4" fill="#6f9417" opacity="0.7"/>
+                            <circle cx="56" cy="92" r="1.5" fill="#6f9417" opacity="0.7"/>
+                            <circle cx="71" cy="78" r="1.3" fill="#5e7f12" opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <h2 class="fw-bold mb-1">FRUTAS</h2>
+                    <p class="mb-0 small opacity-75">Haz clic para filtrar frutas frescas</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div id="cardVerduras" class="categoria-box categoria-verduras d-flex flex-column justify-content-center align-items-center text-center p-4" role="button">
+                    <div class="categoria-ilustracion mb-2">
+                        <svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true">
+                            <path d="M24 62 C16 44, 28 28, 42 35 C48 22, 68 22, 74 35 C88 28, 102 44, 94 62 C106 72, 102 92, 84 95 C75 104, 45 104, 36 95 C18 92, 14 72, 24 62 Z" fill="#3da814"/>
+                            <path d="M35 56 C32 42, 45 35, 55 43 C62 34, 77 36, 80 50 C91 54, 92 72, 80 80 C72 91, 48 91, 40 80 C28 72, 29 60, 35 56 Z" fill="#63cf23"/>
+                            <path d="M46 58 C48 47, 60 44, 67 51 C75 46, 84 54, 79 66 C83 75, 73 84, 60 84 C47 84, 37 75, 41 66 C38 61, 41 59, 46 58 Z" fill="#92eb46"/>
+                            <path d="M42 84 Q53 72 58 56" stroke="#b8f778" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <path d="M78 84 Q67 72 62 56" stroke="#b8f778" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <path d="M60 86 L60 54" stroke="#d4fc9c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <h2 class="fw-bold mb-1">VERDURAS</h2>
+                    <p class="mb-0 small opacity-75">Haz clic para filtrar verduras orgánicas</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra título Productos Destacados + estado API -->
+        <section class="mb-5">
+            <div class="barra-destacados d-flex justify-content-between align-items-center px-4 py-3 mb-4">
+                <h3 class="h5 mb-0 fw-bold">Productos Destacados</h3>
+                <div class="d-flex align-items-center gap-2">
+                    <span id="badgeFiltro" class="badge bg-light text-dark">Todos</span>
+                    <button id="btnVerTodos" type="button" class="btn btn-sm btn-outline-light d-none">Ver todos</button>
+                </div>
+            </div>
+
+            <!-- Fila de Productos + Flecha derecha -->
+            <div class="d-flex align-items-center gap-2">
+                <div id="gridProductos" class="row g-3 flex-grow-1">
+                    <!-- Tarjetas inyectadas por js/app.js -->
+                </div>
+                <button id="btnSiguiente" type="button" class="btn btn-outline-dark btn-flecha d-none d-md-flex align-items-center justify-content-center" title="Ver más productos">
+                    <i class="fa fa-arrow-right fa-lg"></i>
+                </button>
+            </div>
+            <div id="estadoApi" class="small text-muted mt-3">
+                Modo catálogo listo. Inicia sesión en "Ingresar" para conectar con el API Gateway (puerto 8000).
+            </div>
+        </section>
+
+        <!-- 3 Botones Ovalados Inferiores: Soporte (WhatsApp) | Reseñas | Despachos -->
+        <section class="row g-4 justify-content-center text-center my-5 pt-2">
+            <div class="col-sm-4">
+                <button type="button" class="oval-btn oval-soporte w-100" data-bs-toggle="modal" data-bs-target="#modalSoporte">
+                    <i class="fa fa-whatsapp me-2"></i> Soporte (WhatsApp)
+                </button>
+            </div>
+            <div class="col-sm-4">
+                <button type="button" class="oval-btn oval-resenas w-100" data-bs-toggle="modal" data-bs-target="#modalResenas">
+                    <i class="fa fa-star me-2"></i> Reseñas
+                </button>
+            </div>
+            <div class="col-sm-4">
+                <button type="button" class="oval-btn oval-despachos w-100" data-bs-toggle="modal" data-bs-target="#modalDespachos">
+                    <i class="fa fa-truck me-2"></i> Despachos
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Carrito Lateral -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="carritoDrawer">
+        <div class="offcanvas-header bg-success text-white">
+            <h5 class="offcanvas-title"><i class="fa fa-shopping-cart"></i> Tu Carrito</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <div id="itemsCarrito" class="list-group list-group-flush">
+                <p class="text-muted text-center my-4">Tu carrito está vacío.</p>
+            </div>
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                    <span>Total:</span>
+                    <span id="totalCarrito">$0</span>
+                </div>
+                <button id="btnComprar" type="button" class="btn btn-success w-100 mb-2">
+                    <i class="fa fa-check"></i> Finalizar Compra
+                </button>
+                <button id="btnVaciarCarrito" type="button" class="btn btn-outline-danger btn-sm w-100">
+                    Vaciar carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Login (Conexión con Auth 8100 y Gateway 8000) -->
+    <div class="modal fade" id="modalLogin" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fa fa-key"></i> Conectar con API Gateway</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Usuario</label>
+                        <input id="txtUsuario" type="text" class="form-control" value="benjamin">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña</label>
+                        <input id="txtPassword" type="password" class="form-control" placeholder="Tu contraseña">
+                    </div>
+                    <div id="msgLogin" class="small text-muted"></div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnLogin" type="button" class="btn btn-success w-100">Iniciar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Soporte WhatsApp -->
+    <div class="modal fade" id="modalSoporte" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fa fa-whatsapp text-success"></i> Soporte por WhatsApp</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Tienes dudas sobre tu pedido o disponibilidad de cosecha?</p>
+                    <p class="mb-0 fw-semibold">Horario de atención: Lunes a Sábado de 09:00 a 19:00 hrs.</p>
+                </div>
+                <div class="modal-footer">
+                    <a href="https://wa.me/56900000000" target="_blank" class="btn btn-success w-100">Abrir chat de WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reseñas -->
+    <div class="modal fade" id="modalResenas" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fa fa-star text-warning"></i> Reseñas de Clientes</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="border-bottom pb-2 mb-2">
+                        <strong>Camila R.</strong> ⭐⭐⭐⭐⭐
+                        <p class="small text-muted mb-0">Las peras y lechugas llegaron súper frescas en el mismo día.</p>
+                    </div>
+                    <div>
+                        <strong>Matías S.</strong> ⭐⭐⭐⭐⭐
+                        <p class="small text-muted mb-0">Excelente calidad orgánica y muy buena atención.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Despachos -->
+    <div class="modal fade" id="modalDespachos" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fa fa-truck text-danger"></i> Información de Despachos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="mb-0">
+                        <li><strong>Santiago Urbano:</strong> Entrega en 24 horas hábiles.</li>
+                        <li><strong>Compras sobre $20.000:</strong> Envío gratis.</li>
+                        <li><strong>Empaque:</strong> Cajas reutilizables 100% libres de plástico.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
