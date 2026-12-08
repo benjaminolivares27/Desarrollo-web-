@@ -1,0 +1,117 @@
+body {
+    background-color: #f6f8f6;
+}
+
+.logo-box {
+    background-color: #6c8768;
+    color: #fff;
+    padding: 0.65rem 1rem;
+    border-radius: 12px;
+    transition: opacity 0.2s ease;
+}
+
+.logo-box:hover {
+    color: #fff;
+    opacity: 0.9;
+}
+
+.search-pill {
+    background-color: #e7a27e;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+}
+
+.search-pill input::placeholder {
+    color: #3d2518;
+    opacity: 0.8;
+}
+
+.btn-carrito {
+    background-color: #7d8fa1;
+    color: #fff;
+    border: none;
+}
+
+.btn-carrito:hover {
+    background-color: #697b8d;
+    color: #fff;
+}
+
+.categoria-box {
+    min-height: 220px;
+    border-radius: 18px;
+    color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.categoria-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+}
+
+.categoria-frutas {
+    background: linear-gradient(135deg, #1687c7, #0e6ba0);
+}
+
+.categoria-verduras {
+    background: linear-gradient(135deg, #548c1c, #3d6b11);
+}
+
+.barra-destacados {
+    background-color: #1c1f1d;
+    color: #fff;
+    border-radius: 16px;
+}
+
+.producto-card {
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.09) !important;
+}
+
+.producto-img {
+    height: 150px;
+    object-fit: cover;
+    background-color: #e9ecef;
+}
+
+.btn-flecha {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.oval-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 1.1rem 1.5rem;
+    font-weight: 700;
+    color: #1f2421;
+    transition: transform 0.18s ease, filter 0.18s ease;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.oval-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(0.96);
+}
+
+.oval-soporte {
+    background-color: #7c9676;
+    color: #fff;
+}
+
+.oval-resenas {
+    background-color: #df9a76;
+}
+
+.oval-despachos {
+    background-color: #ff8c7a;
+}
